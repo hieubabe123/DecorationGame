@@ -52,6 +52,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Bed 4
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 46a5efc69bd2ca94fbd3cccc19cbb855, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -59,9 +63,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 46a5efc69bd2ca94fbd3cccc19cbb855, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2189230664721419782}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 46a5efc69bd2ca94fbd3cccc19cbb855, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 7247881099752791634}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 46a5efc69bd2ca94fbd3cccc19cbb855, type: 3}
       insertIndex: -1
       addedObject: {fileID: 457033406251476804}
@@ -74,6 +75,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 46a5efc69bd2ca94fbd3cccc19cbb855, type: 3}
       insertIndex: -1
       addedObject: {fileID: -3680915047653649315}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 46a5efc69bd2ca94fbd3cccc19cbb855, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6276996987071977275}
   m_SourcePrefab: {fileID: 100100000, guid: 46a5efc69bd2ca94fbd3cccc19cbb855, type: 3}
 --- !u!1 &7182670960385623263 stripped
 GameObject:
@@ -101,27 +105,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.7002964, y: 0.65873617, z: 2.1905713}
   m_Center: {x: -0.0074038506, y: 0.32936808, z: 0.002516508}
---- !u!65 &7247881099752791634
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7182670960385623263}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1.6943736, y: 1.3609161, z: 0.09409809}
-  m_Center: {x: -0.010365248, y: 0.68045807, z: -1.1489077}
 --- !u!65 &457033406251476804
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -195,9 +178,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f6cced73455aad348a09412bc3afbce1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FurnitureController
-  invalidColor: {r: 1, g: 0, b: 0, a: 0.5}
   obstacleLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 55
   overlapShrink: 0.02
   furnitureType: 0
+--- !u!114 &6276996987071977275
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7182670960385623263}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1b6616427989cb479ba613b9bae8de0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureVisuals
+  invalidColor: {r: 1, g: 0, b: 0, a: 0.5}

@@ -68,6 +68,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Luggage
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: de3847303c976aa43b1abf4fed7f4b88, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6618752248785773748, guid: de3847303c976aa43b1abf4fed7f4b88, type: 3}
       propertyPath: m_LocalRotation.w
       value: 0.99981403
@@ -129,6 +133,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: de3847303c976aa43b1abf4fed7f4b88, type: 3}
       insertIndex: -1
       addedObject: {fileID: 232615106813577482}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: de3847303c976aa43b1abf4fed7f4b88, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6174053929023093489}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: de3847303c976aa43b1abf4fed7f4b88, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 421109960998411774}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: de3847303c976aa43b1abf4fed7f4b88, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7247633393315199866}
     - targetCorrespondingSourceObject: {fileID: 8057777149184220619, guid: de3847303c976aa43b1abf4fed7f4b88, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7006745861834455753}
@@ -202,6 +215,63 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.18153286, y: 0.5119443, z: 0.040895104}
   m_Center: {x: 0.0014452934, y: 1.31851, z: -0.06298083}
+--- !u!54 &6174053929023093489
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2147899213400464146}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!114 &421109960998411774
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2147899213400464146}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6cced73455aad348a09412bc3afbce1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureController
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 55
+  overlapShrink: 0.02
+  furnitureType: 0
+--- !u!114 &7247633393315199866
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2147899213400464146}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1b6616427989cb479ba613b9bae8de0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureVisuals
+  invalidColor: {r: 1, g: 0, b: 0, a: 0.5}
 --- !u!1 &2776241544300104781 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -5221774388794299890, guid: de3847303c976aa43b1abf4fed7f4b88, type: 3}

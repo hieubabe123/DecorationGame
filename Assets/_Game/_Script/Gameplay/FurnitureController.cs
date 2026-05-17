@@ -1,58 +1,36 @@
-using System.Collections.Generic;
 using UnityEngine;
-
-public enum FurnitureType
-{
-    OnFloor,
-    OnWall,
-    OnCeiling,
-    OnOtherFurniture
-}
 
 [RequireComponent(typeof(Rigidbody), typeof(Collider))]
 public class FurnitureController : MonoBehaviour
 {
-    [Header("Visual Feedback")]
-    [Tooltip("Màu hiển thị khi không thể đặt xuống (bị lấp)")]
-    public Color invalidColor = new Color(1f, 0f, 0f, 0.5f);
-
     [Header("Placement Check")]
-    [Tooltip("Layer của các vật cản cần kiểm tra (tường, furniture khác, v.v.). KHÔNG bao gồm PlacementSurface.")]
     public LayerMask obstacleLayers;
-    [Tooltip("Thu nhỏ bounds khi kiểm tra overlap để tránh false positive ở viền tiếp xúc (m)")]
     [Range(0f, 0.1f)] public float overlapShrink = 0.02f;
-
-    [SerializeField] private FurnitureType furnitureType = FurnitureType.OnFloor;
+    [SerializeField] private PlacementType furnitureType;
+    public PlacementType FurnitureType => furnitureType;
+    
+    public void SetFurnitureType(PlacementType type)
+    {
+        this.furnitureType = type;
+    }
 
     private Rigidbody rb;
     private Collider col;
     private Renderer[] renderers;
+    private FurnitureVisuals visuals;
+
     private bool isDragging = false;
     private bool _isValidPlacement = true;
-
     public bool IsValidPlacement => _isValidPlacement;
 
-    // Buffer tái sử dụng để tránh GC alloc mỗi frame
     private readonly Collider[] _overlapBuffer = new Collider[16];
-
-    private Dictionary<Renderer, Color[]> originalColors = new Dictionary<Renderer, Color[]>();
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
         col = GetComponent<Collider>();
         renderers = GetComponentsInChildren<Renderer>();
-
-        foreach (var rend in renderers)
-        {
-            Color[] colors = new Color[rend.materials.Length];
-            for (int i = 0; i < rend.materials.Length; i++)
-            {
-                if (rend.materials[i].HasProperty("_Color"))
-                    colors[i] = rend.materials[i].color;
-            }
-            originalColors.Add(rend, colors);
-        }
+        visuals = GetComponent<FurnitureVisuals>();
     }
 
     private void OnEnable()
@@ -71,41 +49,24 @@ public class FurnitureController : MonoBehaviour
             OnPickedUp();
     }
 
-    /// <summary>
-    /// Được gọi bởi InputManager khi người chơi click để nhấc đồ lên.
-    /// </summary>
     public void OnPickedUp()
     {
         isDragging = true;
         _isValidPlacement = true;
-
         rb.isKinematic = true;
-
-        // Disable collider hoàn toàn thay vì isTrigger = true.
-        // Lý do: Unity không hỗ trợ trigger trên concave MeshCollider
-        // (sẽ log lỗi "Triggers on concave MeshColliders are not supported").
-        // Việc kiểm tra overlap được thực hiện chủ động bằng OverlapBox trên Renderer bounds,
-        // nên không cần collider phải active trong lúc kéo.
         col.enabled = false;
-
         UpdateVisualFeedback();
     }
 
-    /// <summary>
-    /// Được gọi bởi InputManager mỗi frame trong lúc kéo để kiểm tra vị trí hợp lệ.
-    /// Dùng Renderer bounds thay cho collider bounds vì collider đang bị disabled.
-    /// </summary>
     public void UpdatePlacementValidity()
     {
         if (!isDragging) return;
 
-        // Renderer bounds luôn đúng theo transform, không phụ thuộc vào collider
         Bounds bounds = GetCombinedRendererBounds();
         Vector3 center = bounds.center;
         Vector3 halfExtents = bounds.extents - Vector3.one * overlapShrink;
-        halfExtents = Vector3.Max(halfExtents, Vector3.one * 0.001f); // Tránh giá trị âm
+        halfExtents = Vector3.Max(halfExtents, Vector3.one * 0.001f);
 
-        // QueryTriggerInteraction.Ignore: chỉ phát hiện solid collider (non-trigger)
         int hitCount = Physics.OverlapBoxNonAlloc(
             center,
             halfExtents,
@@ -123,10 +84,6 @@ public class FurnitureController : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Được gọi bởi InputManager khi người chơi click lần 2 để thả đồ xuống.
-    /// </summary>
-    /// <returns>true nếu thả thành công, false nếu vị trí không hợp lệ</returns>
     public bool TryDrop()
     {
         if (!_isValidPlacement)
@@ -136,21 +93,12 @@ public class FurnitureController : MonoBehaviour
         }
 
         isDragging = false;
-
-        // Bật lại collider và giữ kinematic (đồ không tự đổ/lăn)
         col.enabled = true;
         rb.isKinematic = true;
-
-        RestoreOriginalColors();
+        visuals?.RestoreOriginalColors();
         return true;
     }
 
-    // ─── Renderer Bounds ──────────────────────────────────────────────────────
-
-    /// <summary>
-    /// Tính bounding box bao trùm toàn bộ Renderer của furniture trong world space.
-    /// Luôn cập nhật đúng theo transform, hoạt động kể cả khi collider bị disabled.
-    /// </summary>
     public Bounds GetCombinedRendererBounds()
     {
         if (renderers == null || renderers.Length == 0)
@@ -162,41 +110,13 @@ public class FurnitureController : MonoBehaviour
         return b;
     }
 
-    // ─── Visual Feedback ──────────────────────────────────────────────────────
-
     private void UpdateVisualFeedback()
     {
+        if (visuals == null) return;
         if (_isValidPlacement)
-            RestoreOriginalColors();
+            visuals.RestoreOriginalColors();
         else
-            SetInvalidColor();
-    }
-
-    private void SetInvalidColor()
-    {
-        foreach (var rend in renderers)
-        {
-            foreach (var mat in rend.materials)
-            {
-                if (mat.HasProperty("_Color"))
-                    mat.color = invalidColor;
-            }
-        }
-    }
-
-    private void RestoreOriginalColors()
-    {
-        foreach (var rend in renderers)
-        {
-            if (originalColors.TryGetValue(rend, out Color[] colors))
-            {
-                for (int i = 0; i < rend.materials.Length; i++)
-                {
-                    if (rend.materials[i].HasProperty("_Color"))
-                        rend.materials[i].color = colors[i];
-                }
-            }
-        }
+            visuals.SetInvalidColor();
     }
 
 #if UNITY_EDITOR

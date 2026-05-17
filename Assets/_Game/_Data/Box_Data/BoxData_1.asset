@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c767f65247c7c854ab2f9f4b3db448fc, type: 3}
+  m_Name: BoxData_1
+  m_EditorClassIdentifier: Assembly-CSharp::BoxData
+  level: 1
+  boxContents:
+  - {fileID: 11400000, guid: 32b8c9d47b80c5b4e97d187116f6e815, type: 2}
+  - {fileID: 11400000, guid: 6050f8e60d221274b9e0aa774fd3eaf4, type: 2}
+  - {fileID: 11400000, guid: f8e1bb95a1901124bb5a977bf815a2f5, type: 2}
+  - {fileID: 11400000, guid: e95f049ccc6faf84dbf551ebd2955328, type: 2}
+  - {fileID: 11400000, guid: adf198c15a26619448e66a31b93720e5, type: 2}

@@ -52,6 +52,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Mop 1
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 58e9710c7c590ed49a4dfa9c581efc46, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 3395582775679186512, guid: 58e9710c7c590ed49a4dfa9c581efc46, type: 3}
       propertyPath: m_LocalRotation.w
       value: 0.7372774
@@ -87,6 +91,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 58e9710c7c590ed49a4dfa9c581efc46, type: 3}
       insertIndex: -1
       addedObject: {fileID: -390053699684366181}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 58e9710c7c590ed49a4dfa9c581efc46, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1554741328689531699}
     - targetCorrespondingSourceObject: {fileID: 3345243646422342522, guid: 58e9710c7c590ed49a4dfa9c581efc46, type: 3}
       insertIndex: -1
       addedObject: {fileID: 44741068099151410}
@@ -229,9 +236,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f6cced73455aad348a09412bc3afbce1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FurnitureController
-  invalidColor: {r: 1, g: 0, b: 0, a: 0.5}
   obstacleLayers:
     serializedVersion: 2
     m_Bits: 55
   overlapShrink: 0.02
   furnitureType: 0
+--- !u!114 &1554741328689531699
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4504651374498976596}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1b6616427989cb479ba613b9bae8de0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureVisuals
+  invalidColor: {r: 1, g: 0, b: 0, a: 0.5}

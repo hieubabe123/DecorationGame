@@ -52,6 +52,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Sofa 4
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2e7602fc5e29a264e9d582f4036f0430, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -71,6 +75,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 2e7602fc5e29a264e9d582f4036f0430, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2366368778199935519}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 2e7602fc5e29a264e9d582f4036f0430, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4793011090765873160}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 2e7602fc5e29a264e9d582f4036f0430, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8404278816444766311}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 2e7602fc5e29a264e9d582f4036f0430, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2626019816866787418}
   m_SourcePrefab: {fileID: 100100000, guid: 2e7602fc5e29a264e9d582f4036f0430, type: 3}
 --- !u!1 &8955925139069489343 stripped
 GameObject:
@@ -174,3 +187,60 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.0974779, y: 0.3547392, z: 0.36823463}
   m_Center: {x: 0.0057587624, y: 0.6981361, z: -0.39929152}
+--- !u!54 &4793011090765873160
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8955925139069489343}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!114 &8404278816444766311
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8955925139069489343}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6cced73455aad348a09412bc3afbce1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureController
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 55
+  overlapShrink: 0.02
+  furnitureType: 0
+--- !u!114 &2626019816866787418
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8955925139069489343}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1b6616427989cb479ba613b9bae8de0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureVisuals
+  invalidColor: {r: 1, g: 0, b: 0, a: 0.5}

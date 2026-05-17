@@ -1,11 +1,17 @@
 using System.Linq;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
+using System.Threading.Tasks;
 
 public class BoxManager : MonoBehaviour
 {
     [SerializeField] private BoxData boxData;
-    private BoxAnimController boxAnimController;
+    [Tooltip("Vị trí để đồ vật xuất hiện sau khi mở hộp (nếu bỏ trống sẽ lấy vị trí của hộp)")]
+    [SerializeField] private Transform spawnPoint;
 
+    private BoxAnimController boxAnimController;
+    private int furnitureCount = 0;
+    private bool canSpawn = true;
     private bool _isOpened = false;
     private bool _isAnimating = false;
 
@@ -15,7 +21,14 @@ public class BoxManager : MonoBehaviour
     }
     public void Interact()
     {
-        if (_isOpened || _isAnimating) return;
+        if (_isAnimating) return;
+
+        // Nếu hộp đã mở rồi thì spawn luôn đồ vật mới (không chạy anim mở hộp nữa)
+        if (_isOpened)
+        {
+            SpawnFurniture();
+            return;
+        }
 
         if (boxAnimController == null)
         {
@@ -24,8 +37,6 @@ public class BoxManager : MonoBehaviour
         }
 
         _isAnimating = true;
-
-        // Gọi BoxAnimController để phát anim, truyền callback khi anim xong
         boxAnimController.InteractBoxAnim(OnOpenComplete);
     }
 
@@ -39,6 +50,8 @@ public class BoxManager : MonoBehaviour
 
     public async void SpawnFurniture()
     {
+        if (!canSpawn)
+            return; 
         if (!boxData || boxData.boxContents.Count == 0)
         {
             Debug.LogError("BoxData is null or empty.");
@@ -46,14 +59,47 @@ public class BoxManager : MonoBehaviour
         }
 
         // Lấy món đồ đầu tiên trong hộp ra
-        var firstItem = boxData.boxContents[0];
-        if (firstItem == null || !firstItem.prefabReference.RuntimeKeyIsValid())
+        var item = boxData.boxContents[furnitureCount];
+        if (item == null || !item.prefabReference.RuntimeKeyIsValid())
         {
             Debug.LogError("Prefab reference is not set properly.");
             return;
         }
 
-        // TODO: Instantiate item từ Addressable prefabReference
-        // Addressables.InstantiateAsync(firstItem.prefabReference, spawnPoint.position, Quaternion.identity);
+        Vector3 pos = spawnPoint != null ? spawnPoint.position : transform.position + Vector3.up * 0.5f;
+
+        // Instantiate item từ Addressable prefabReference
+        var handle = Addressables.InstantiateAsync(item.prefabReference, pos, Quaternion.identity);
+        await handle.Task;
+
+        if (handle.Status == UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationStatus.Succeeded)
+        {
+            GameObject spawnedFurniture = handle.Result;
+            Debug.Log($"[BoxManager] Đã spawn thành công: {spawnedFurniture.name}");
+
+            var controller = spawnedFurniture.GetComponent<FurnitureController>();
+            if (controller != null)
+            {
+                controller.SetFurnitureType(item.type);
+            }
+
+            // Tự động chuyển sang trạng thái cầm đồ vật
+            if (FurniturePlacementSystem.Instance != null && InputManager.Instance != null)
+            {
+                InputManager.Instance.StartPlacingFurniture();
+                FurniturePlacementSystem.Instance.StartPlacement(spawnedFurniture.transform);
+            }
+
+            furnitureCount++;
+            if (furnitureCount >= boxData.boxContents.Count)
+            {
+                canSpawn = false;
+                Debug.Log("[BoxManager] Hộp đã hết đồ!");
+            }
+        }
+        else
+        {
+            Debug.LogError("[BoxManager] Lỗi khi spawn Furniture qua Addressables!");
+        }
     }
 }

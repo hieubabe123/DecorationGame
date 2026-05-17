@@ -1,0 +1,173 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Default Local Group
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: Default Local Group
+  m_GUID: 60c9257ef7047ff40b053bb83e83cc07
+  m_SerializeEntries:
+  - m_GUID: 04f96bd65ebe2114dabebe9325346616
+    m_Address: Assets/_Game/Prefabs/Bed & Bedding/Pillow 10.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0ed19fd6d74b2074faa31328b6a3a548
+    m_Address: Assets/_Game/Prefabs/Bed & Bedding/Pillow 4.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 11500ab0326fc864c9d04d25faf16dbd
+    m_Address: Assets/_Game/Prefabs/Bed & Bedding/Pillow 8.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 169a1a48c374ecf498ce0f5c3e1de255
+    m_Address: Assets/_Game/Prefabs/Bed & Bedding/Pillow 11.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1e51738e1f84e5a44ae7f32794370d11
+    m_Address: Assets/_Game/Prefabs/Bed & Bedding/Pillow 3.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1fa23c34fb29dfb4d88e8faba310a956
+    m_Address: Assets/_Game/Prefabs/Bed & Bedding/Bunk Bed.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 203d53733ff027e4689825566923cbc2
+    m_Address: Assets/_Game/Prefabs/Bed & Bedding/Bed 3.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 215801a53a8e46545add931b00446b50
+    m_Address: Assets/_Game/Prefabs/Bed & Bedding/Pillow 19.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2253549cb83ab514d9f2c9dabdf688bc
+    m_Address: Assets/_Game/Prefabs/Bed & Bedding/Pillow 2.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 25fbf3ce8bffe2d4f823fb118bfc0199
+    m_Address: Assets/_Game/Prefabs/Bed & Bedding/Pillow 12.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 42131e9452cceb443a68f181b9ce5b8c
+    m_Address: Assets/_Game/Prefabs/Bed & Bedding/Bed 5.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 50f84f0b31a20aa4bb1ba59e8ed7f514
+    m_Address: Assets/_Game/Prefabs/Bed & Bedding/Pillow 1.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 515f8e61bbae836498bc97e2255eb48a
+    m_Address: Assets/_Game/Prefabs/Bed & Bedding/Pillow 13.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 56ba4fe88e3e5ee4f8d7bd58be8f2d58
+    m_Address: Assets/_Game/Prefabs/Bed & Bedding/Pillow 17.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5f2c8b18a114ace488bc00f086377de6
+    m_Address: Assets/_Game/Prefabs/Bed & Bedding/Bed 7.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 61369c1d26654b64996dfc4b36e09c9d
+    m_Address: Assets/_Game/Prefabs/Bed & Bedding/Blancket.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 695557b0cc2934649a2db352d7c20cdf
+    m_Address: Assets/_Game/Prefabs/Bed & Bedding/Bed 1.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7d42ce182b8f2a74ba5bdd91080155b0
+    m_Address: Assets/_Game/Prefabs/Bed & Bedding/Pillow 6.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8b4b1306eb3a375428946c85a9b7545a
+    m_Address: Assets/_Game/Prefabs/Bed & Bedding/Bed 2.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8d507a9b4b1e73c4e98b453437db2e8e
+    m_Address: Assets/_Game/Prefabs/Bed & Bedding/Bed 6.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a169972c1b4f416498d3aba0068f71af
+    m_Address: Assets/_Game/Prefabs/Bed & Bedding/Blanket 1.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a4db4412b246d8c47916b95e6155c311
+    m_Address: Assets/_Game/Prefabs/Bed & Bedding/Pillow 9.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b30be0f33aeb6284891ac0c674538992
+    m_Address: Assets/_Game/Prefabs/Bed & Bedding/Bed 4.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bcc40422b8ecd114098a3d030fa661f9
+    m_Address: Assets/_Game/Prefabs/Bed & Bedding/Pillow 15.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c40bb526b0245b449b5806608951789d
+    m_Address: Assets/_Game/Prefabs/Bed & Bedding/Blanket 2.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d6c9b63a62efcd94cb9bb282bd093563
+    m_Address: Assets/_Game/Prefabs/Bed & Bedding/Pillow 14.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d91e5a2678e6a5b4787e81788fab545a
+    m_Address: Assets/_Game/Prefabs/Bed & Bedding/Pillow 5.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dba587cd215927a4ca1a0eb1ac2ad90d
+    m_Address: Assets/_Game/Prefabs/Bed & Bedding/Quilt.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f4b5d85b0cc2a6a40b99eaca6d3a479c
+    m_Address: Assets/_Game/Prefabs/Bed & Bedding/Pillow 18.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f70eae33ebb9bf546ad04dcfe1bc61ec
+    m_Address: Assets/_Game/Prefabs/Bed & Bedding/Pillow 7.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 434d52a415b2dd04e90841ead1fc3c61, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 4980bc6173a735d44a75c361bcd4341b, type: 2}
+    - {fileID: 11400000, guid: a9342c2d1a48aed46adf3a7d5395ce04, type: 2}

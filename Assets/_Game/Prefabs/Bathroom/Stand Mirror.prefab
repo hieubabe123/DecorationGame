@@ -52,6 +52,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Stand Mirror
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 3ad65a525bbfa664a99d909f3ee994b9, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 4195465301901452350, guid: 3ad65a525bbfa664a99d909f3ee994b9, type: 3}
       propertyPath: m_LocalRotation.w
       value: 0.7071068
@@ -87,6 +91,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 3ad65a525bbfa664a99d909f3ee994b9, type: 3}
       insertIndex: -1
       addedObject: {fileID: -5249039049868310708}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 3ad65a525bbfa664a99d909f3ee994b9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3874760598869241186}
     - targetCorrespondingSourceObject: {fileID: -3559909895095799887, guid: 3ad65a525bbfa664a99d909f3ee994b9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4162507068427500862}
@@ -191,12 +198,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f6cced73455aad348a09412bc3afbce1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FurnitureController
-  invalidColor: {r: 1, g: 0, b: 0, a: 0.5}
   obstacleLayers:
     serializedVersion: 2
     m_Bits: 55
   overlapShrink: 0.02
   furnitureType: 0
+--- !u!114 &3874760598869241186
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 409868653831014784}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1b6616427989cb479ba613b9bae8de0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureVisuals
+  invalidColor: {r: 1, g: 0, b: 0, a: 0.5}
 --- !u!1 &5181923811377666912 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -3559909895095799887, guid: 3ad65a525bbfa664a99d909f3ee994b9, type: 3}
